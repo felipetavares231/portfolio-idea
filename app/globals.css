@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #141415;
+  --bg-inactive: #1c1c24;
+  --fg: #cdcdcd;
+  --border: #252530;
+  --comment: #606079;
+  --float-border: #878787;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+.scanlines::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(255, 255, 255, 0.008) 2px,
+    rgba(255, 255, 255, 0.008) 4px
+  );
+  pointer-events: none;
+  z-index: 1000;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #141415;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #252530;
+  border-radius: 3px;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes bounce-down {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+.bounce-down {
+  animation: bounce-down 2s ease-in-out infinite;
+}
+
+/* ── Minecraft XP Bar ── */
+
+.xp-bar-container {
+  width: 140px;
+  height: 10px;
+  padding: 1px;
+  background: #0a0a0a;
+  border: 2px solid #1a1a2e;
+  border-top-color: #0d0d1a;
+  border-left-color: #0d0d1a;
+  border-right-color: #2a2a44;
+  border-bottom-color: #2a2a44;
+  image-rendering: pixelated;
+}
+
+.xp-bar-bg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #222;
+  overflow: hidden;
+}
+
+.xp-bar-fill {
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    #7eca52 0%,
+    #5ba832 40%,
+    #4a9228 60%,
+    #3d7a1f 100%
+  );
+  transition: width 0.15s linear;
+  image-rendering: pixelated;
+}
+
+.xp-bar-notches {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 6px,
+    rgba(0, 0, 0, 0.25) 6px,
+    rgba(0, 0, 0, 0.25) 7px
+  );
+}
+
+.xp-bar-fill.xp-bar-full {
+  box-shadow: inset 0 0 4px rgba(126, 202, 82, 0.5);
+}
+
+/* ── Skill Cards ── */
+
+.skill-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #1c1c24;
+  border: 1px solid #252530;
+  border-radius: 4px;
+  padding: 10px 12px;
+  transition: border-color 0.3s;
+}
+
+.skill-card:hover {
+  border-color: #bb9dbd30;
+}
+
+.skill-card-icon {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  background: #0e0e14;
+  border: 2px solid #252530;
+  border-top-color: #1a1a22;
+  border-left-color: #1a1a22;
+  border-right-color: #303040;
+  border-bottom-color: #303040;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.skill-bar {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  min-height: 8px;
+  background: #0e0e14;
+  border: 1px solid #252530;
+  border-top-color: #1a1a22;
+  border-left-color: #1a1a22;
+  border-right-color: #303040;
+  border-bottom-color: #303040;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.skill-bar-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  transition: width 0.8s ease-out;
+}
+
+.skill-bar-notches {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 5px,
+    rgba(0, 0, 0, 0.35) 5px,
+    rgba(0, 0, 0, 0.35) 6px
+  );
+  z-index: 1;
+}
+
+/* ── Minecraft Advancements ── */
+
+.mc-advancement {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #1c1c24;
+  border: 1px solid #252530;
+  border-radius: 4px;
+  padding: 12px 14px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.mc-advancement:hover {
+  border-color: #bb9dbd40;
+  box-shadow: 0 0 16px rgba(187, 157, 189, 0.08);
+}
+
+.mc-advancement-icon {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  background: #0e0e14;
+  border: 2px solid #252530;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
